@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Ali HK</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00FF00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #container {
+            text-align: center;
+        }
+        #terminal {
+            font-size: 18px;
+            white-space: pre-wrap;
+            margin-bottom: 20px;
+        }
+        #welcome-heading {
+            font-size: 38px;
+            font-weight: bold;
+            display: none;
+            color: #00FF00;
+            text-shadow: 0 0 10px #00FF00;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="terminal"></div>
+    <div id="welcome-heading">WELCOME ALI HK</div>
+</div>
+
+<script>
+    const lines = [
+        "Initializing system security protocol...",
+        "Bypassing firewall defense layers...",
+        "Accessing central network database...",
+        "Decrypting security credentials...",
+        "Access Granted!"
+    ];
+
+    let lineIndex = 0;
+    const terminal = document.getElementById("terminal");
+    const welcomeHeading = document.getElementById("welcome-heading");
+
+    function printLine() {
+        if (lineIndex < lines.length) {
+            terminal.innerHTML += lines[lineIndex] + "<br>";
+            lineIndex++;
+            setTimeout(printLine, 700);
+        } else {
+            setTimeout(() => {
+                terminal.style.display = "none";
+                welcomeHeading.style.display = "block";
+            }, 1000);
+        }
+    }
+
+    window.onload = printLine;
+</script>
+
+</body>
+</html>
